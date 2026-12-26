@@ -1,5 +1,9 @@
 # Cambios
 
+## 14
+- Bikini de Lucia terminado: bordes y tiras rojas, emblema y U.
+- `Editar-Texturas.bat` para sacar las texturas como PNG y volver a ponerlas.
+
 ## 13
 - Emblema propio, más pequeño, en buzos, chaquetas, pantalones y shorts.
 - Polerones y chaquetas con la espalda lisa.

@@ -1,3 +1,5 @@
 # lo que descarga el instalador
 herramienta/
 *.zip
+# texturas que edita cada uno
+mis-texturas/

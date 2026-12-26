@@ -5,7 +5,7 @@ param([switch]$Quitar,[switch]$Revisar,[string]$Vodka,[string]$Juego,[string]$Vi
 $ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $aqui=$PSScriptRoot
-$version=13
+$version=14
 $zipUrl='https://github.com/0x000NULL/vicerpf/releases/download/v0.4.0/vicerpf-v0.4.0-windows-x64.zip'
 $zipSha='6a3161dfe80466b796e583e94589dca2a98610c4bb42ef494fcf3df600ca86fa'
 # Cargador de vicerpf 0.2.5 (MIT): el primero que probamos que lee archivos sueltos de dentro de los archivos del juego
@@ -35,8 +35,8 @@ $completas=@(
 $vacia='165efe18fc490c35'
 $tienda='decorations_1_3.ttpf'
 # Las texturas van ya convertidas (BC7): se anaden al final de una copia del archivo del juego 1.0.2.1 y se actualiza su indice
-$texturas=@{'camisetas-indice.bin'='141ba0f65c2d9b197f64f310793f1c25ee2424e95436d8a385d4e456a630db44';'texturas-u.bin'='9caa2ba9c98767b801a88d7f9e6711be40afade333707daa3cd56b9ac84b4d17'}
-$tiendaSha='92d7d5bfd20379745304a7e74193aabd1a997b2451e79cd51c2abc1617532227'
+$texturas=@{'camisetas-indice.bin'='231d9292752263fa5f149c858e8caf9dfde5b1f717ed8de41a2559691cd37c31';'texturas-u.bin'='6635f78a97c35786a7a9ed5ce8d54464691a7de122b8eca9e1d9c0f27c651ff6'}
+$tiendaSha='d00b9169532be3ae85fd71590f47d6ede62d8bb52baf4ab5f924eee6cf74ef66'
 $catRel='pack\wardrobe000\data\itemdatabase\catalog_shop_sp.rpf'
 $spRel='pack\wardrobe000\data\itemdatabase\catalog_sp.rpf'
 # Sin otro mod de ropa no existe la carpeta wardrobe000: los catalogos originales estan dentro de este archivo del juego.

@@ -58,6 +58,14 @@ Cada prenda ocupa el lugar de una del juego y aparece en el menú con su nombre 
 | Visera | | LC Swingers Visor (Navy) |
 | Bikini | | Arriba: Stacha Bikini Top (White & Black Velvet)<br>Abajo: Tied Thong Bikini Bottoms (Orange Thrillbilly) |
 
+### Editar las texturas
+
+1. Con el pack instalado, abre `Editar-Texturas.bat` y elige **1**: saca los PNG a la carpeta `mis-texturas`.
+2. Edítalos con [GIMP](https://www.gimp.org), [Photopea](https://www.photopea.com), Paint.NET o Photoshop. Conserva el nombre, el formato PNG y el tamaño de 2048×2048.
+3. Cierra el juego, abre `Editar-Texturas.bat` otra vez y elige **2**. Solo entran las que cambiaste.
+
+Para volver al original, abre `Instalar-Install.bat`.
+
 ### Problemas comunes
 
 | Qué pasa | Qué hacer |
@@ -107,6 +115,10 @@ GTA VI 1.0.2.1 on PC with [VODKA](https://github.com/skuza-oss/vodka) and 3 GB f
 ### Where the clothes are
 
 Each garment takes the place of one of the game's and keeps its original name in the menu. The full list is in [LEEME-README.txt](LEEME-README.txt).
+
+### Edit the textures
+
+`Editar-Texturas.bat` (in Spanish): **1** exports the PNG files to `mis-texturas`, **2** puts back the ones you changed. Keep each file's name and its 2048×2048 size.
 
 ### Good to know
 

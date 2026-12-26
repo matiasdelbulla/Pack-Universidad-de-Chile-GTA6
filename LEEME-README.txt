@@ -43,6 +43,12 @@ DONDE ESTA LA ROPA DE LA U
       Visera          = LC Swingers Visor (Navy)
   Buzos, chaquetas y shorts: azul con 3 franjas rojas, emblema y escudo. Gorros: solo el escudo.
 
+EDITAR LAS TEXTURAS
+  1. Con el pack instalado, abre Editar-Texturas.bat y elige 1: saca los PNG a mis-texturas.
+  2. Editalos con GIMP, Photopea, Paint.NET o Photoshop. Mismo nombre, PNG de 2048x2048.
+  3. Cierra el juego, abre Editar-Texturas.bat y elige 2.
+  Para volver al original, abre Instalar-Install.bat.
+
 SI LA ROPA SE VE BORROSA
   Es la carga: espera unos segundos o vuelve a cargar la partida.
 
@@ -101,6 +107,10 @@ WHERE THE CLOTHES ARE
       Bikini bottoms  = Tied Thong Bikini Bottoms (Orange Thrillbilly)
       Visor           = LC Swingers Visor (Navy)
   Tracksuits, jackets and shorts: blue with 3 red stripes and crests. Caps: crest only.
+
+EDIT THE TEXTURES
+  Editar-Texturas.bat (in Spanish): 1 exports the PNG files to mis-texturas, 2 puts the ones you changed
+  back. Keep the same name and 2048x2048 size. Instalar-Install.bat restores the originals.
 
 IF THE CLOTHES LOOK BLURRY
   They are still loading: wait a few seconds or load your save again.

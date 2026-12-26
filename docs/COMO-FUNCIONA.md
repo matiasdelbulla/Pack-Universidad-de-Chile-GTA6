@@ -6,6 +6,7 @@ El pack no agrega modelos nuevos: viste con ropa de la U prendas que el juego ya
 |---|---|
 | `Instalar-Install.bat`, `Quitar-Uninstall.bat`, `Revisar-Check.bat` | Accesos directos al instalador |
 | `camisetas.ps1` | El instalador (PowerShell) |
+| `Editar-Texturas.bat`, `editar-texturas.ps1` | Sacan las texturas como PNG y vuelven a poner las que cambies |
 | `texturas/texturas-u.bin` | Texturas del pack, ya comprimidas en BC7 |
 | `texturas/camisetas-indice.bin` | Índice de texturas, guardado como diferencias con el del juego |
 
