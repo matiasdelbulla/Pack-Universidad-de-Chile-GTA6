@@ -4,7 +4,7 @@
 
 ![Pack Universidad de Chile](docs/img/portada-v16.jpg)
 
-Conjuntos completos de la U para Jason y Lucia en **GTA VI 1.0.2.1 en PC con VODKA**. Creado por **Matiasdelbulla**.
+Ropa de la U para Jason y Lucia en **GTA VI 1.0.2.1 en PC con VODKA**. Creado por **Matiasdelbulla**.
 
 ---
 
@@ -47,7 +47,7 @@ Imágenes hechas con las texturas del pack sobre los moldes del juego.
 
 Están en el armario de casa, en la pestaña **Universidad de Chile** (una en prendas superiores y otra en inferiores), con su nombre y su icono. La tabla dice qué prenda del juego ocupa cada una. ✔ = la tienes desde el principio.
 
-![Iconos](docs/img/iconos.jpg)
+![Iconos](docs/img/iconos-v16.jpg)
 
 | | Jason | Lucia |
 |---|---|---|
