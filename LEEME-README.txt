@@ -3,7 +3,7 @@
 PACK UNIVERSIDAD DE CHILE PARA GTA VI
 Conjuntos completos para Jason y Lucia: poleras, buzos, chaquetas, shorts y gorros
 Creado por Matiasdelbulla. Basado en el pack de camisetas de Mixmad.
-https://github.com/matiasdelbulla/
+https://github.com/matiasdelbulla/Pack-Universidad-de-Chile-GTA6
 
 QUE NECESITAS
   - GTA VI version 1.0.2.1 en PC con VODKA
@@ -77,7 +77,7 @@ adidas ni Rockstar Games; las marcas son de sus propietarios.
 UNIVERSIDAD DE CHILE PACK FOR GTA VI
 Full kits for Jason and Lucia: shirts, tracksuits, jackets, shorts and caps
 Created by Matiasdelbulla. Based on Mixmad's shirts pack.
-https://github.com/matiasdelbulla/
+https://github.com/matiasdelbulla/Pack-Universidad-de-Chile-GTA6
 
 WHAT YOU NEED
   - GTA VI version 1.0.2.1 on PC with VODKA

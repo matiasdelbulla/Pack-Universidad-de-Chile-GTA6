@@ -69,7 +69,7 @@ $perchas=@(
  @{percha='D78A2472';item='01B8F8CF'}, @{percha='3BEE6D39';item='0E041161'},
  # el gorro Drip Drops de Jason comparte ficha con el de Lucia
  @{percha='5B8E24C7';item='0CA46B36'})
-$github='https://github.com/matiasdelbulla/'
+$github='https://github.com/matiasdelbulla/Pack-Universidad-de-Chile-GTA6'
 if($Idioma -eq 'auto' -and -not $SinPreguntas){
   Write-Host "`n  Elige tu idioma / Choose your language`n" -ForegroundColor Cyan
   Write-Host "    1 = Espanol`n    2 = English`n"
