@@ -1,0 +1,28 @@
+# Cambios
+
+## 13
+- Emblema propio, más pequeño, en buzos, chaquetas, pantalones y shorts.
+- Polerones y chaquetas con la espalda lisa.
+- Vuelve el polerón de Jason (Shodi Pullover Hoodie).
+- Pantalón ajustado y completo para los dos.
+- Bikini azul para Lucia.
+- Se quitan las poleras blancas.
+
+## 12
+- Instalador con créditos de Matiasdelbulla y mensajes más claros.
+- Se quita el código que ya no se usaba (venta en la tienda de deporte).
+- El índice de texturas se guarda como diferencias: no lleva datos del juego.
+
+## 11
+- Una sola prenda de cada tipo por personaje, sin repetidas.
+- 3 franjas rojas también en chaquetas y shorts.
+- Pantalón nuevo para Lucia, con un corte parecido al de Jason.
+
+## 10
+- Polerones, pantalones y poleras cortas pintados enteros: color, franjas, puños y escudos.
+- Las poleras cortas de Lucia pasan a manga corta.
+- Se quitan la camiseta de Chile y la U azul marino.
+- Relieve de tela más liviano.
+
+## 9 y anteriores
+- Conjuntos con el escudo de la U sobre el pack de camisetas de Mixmad.

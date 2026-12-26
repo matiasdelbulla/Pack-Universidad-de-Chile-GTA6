@@ -1,0 +1,7 @@
+# el instalador comprueba las texturas byte a byte
+* text=auto
+*.bin binary
+*.jpg binary
+*.bat -text
+*.ps1 -text
+LEEME-README.txt -text
