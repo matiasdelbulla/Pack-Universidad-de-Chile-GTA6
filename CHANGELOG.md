@@ -1,5 +1,12 @@
 # Cambios
 
+## 15
+- Cada prenda tiene su nombre de la U y su icono en el menú, en los 13 idiomas del juego.
+- Pestaña "Universidad de Chile" en el armario de casa de los dos personajes.
+- Conjuntos completos opcionales: buzo, polerón y deportivo para los dos, y bikini para Lucia.
+- Al actualizar se conservan las texturas editadas con `Editar-Texturas.bat`.
+- Se usa vicerpf 0.9.8.
+
 ## 14
 - Bikini de Lucia terminado: bordes y tiras rojas, emblema y U.
 - `Editar-Texturas.bat` para sacar las texturas como PNG y volver a ponerlas.

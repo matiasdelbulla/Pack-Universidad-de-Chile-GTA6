@@ -43,12 +43,12 @@ try {
   if(-not $Juego -and $cfg){ $Juego=$cfg.gameDir }
   if(-not $Juego){ $Juego=([string](Read-Host 'Arrastra aqui la carpeta que contiene game_scarlett_master.exe y pulsa Enter')).Trim().Trim('"',"'") }
   if(-not $Mods){ $Mods=Join-Path $Vodka 'mods'; if($cfg -and $cfg.modsDir -and $cfg.larpExe -and ((Split-Path $cfg.larpExe) -eq $Vodka)){ $Mods=$cfg.modsDir } }
-  if(-not $Vicerpf){ $Vicerpf=Join-Path $aqui 'herramienta\vicerpf.exe' }
+  if(-not $Vicerpf){ $Vicerpf=Join-Path $aqui 'herramienta\vicerpf-0.9.8.exe' }
   $exe=Join-Path $Juego 'game_scarlett_master.exe'; $rpf=Join-Path $Mods 'rpf'; $rel='data\ttdb\peds\decorations_1_3.ttpf'; $td=Join-Path $rpf $rel
   $estadoF=Join-Path $Mods 'camisetas-futbol-mixmad\estado.json'
   if(-not (Test-Path -LiteralPath $exe)){ Parar "No encuentro game_scarlett_master.exe en $Juego" }
   if(-not (Test-Path -LiteralPath $estadoF) -or -not (Test-Path -LiteralPath $td)){ Parar 'El pack no esta instalado. Abre antes Instalar-Install.bat.' }
-  if(-not (Test-Path -LiteralPath $Vicerpf)){ Parar 'Falta herramienta\vicerpf.exe. Abre antes Instalar-Install.bat desde esta misma carpeta: lo descarga.' }
+  if(-not (Test-Path -LiteralPath $Vicerpf)){ Parar 'Falta herramienta\vicerpf-0.9.8.exe. Abre antes Instalar-Install.bat desde esta misma carpeta: lo descarga.' }
   $e=Get-Content -LiteralPath $estadoF -Raw|ConvertFrom-Json
   if([int]$e.version -lt 14){ Parar 'Tienes instalada una version anterior del pack. Abre antes Instalar-Install.bat de esta carpeta.' }
   if((Huella $td) -ne $e.tienda){ Parar 'Otro programa ha cambiado las texturas instaladas. Vuelve a instalar el pack.' }
@@ -84,7 +84,7 @@ try {
       $viejo=Join-Path $tmp 'anterior.ttpf'; $h=Huella $nuevo; Move-Item -LiteralPath $td $viejo
       try { Move-Item -LiteralPath $nuevo $td; $e.tienda=$h; $e|ConvertTo-Json|Set-Content -LiteralPath "$estadoF.tmp" -Encoding UTF8; Move-Item -LiteralPath "$estadoF.tmp" $estadoF -Force }
       catch { if(Test-Path -LiteralPath $td){ Remove-Item -LiteralPath $td }; Move-Item -LiteralPath $viejo $td; throw }
-      Write-Host "`nLISTO. Abre el juego para ver los cambios. Para volver al original, abre Instalar-Install.bat." -ForegroundColor Green
+      Write-Host "`nLISTO. Abre el juego para ver los cambios. Para volver a las texturas del pack: Quitar-Uninstall.bat y despues Instalar-Install.bat." -ForegroundColor Green
     }
   } finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
   exit 0

@@ -27,8 +27,8 @@ Imágenes hechas con las texturas del pack sobre los moldes del juego.
 ### Qué necesitas
 
 - GTA VI versión 1.0.2.1 en PC, con [VODKA](https://github.com/skuza-oss/vodka)
-- 3 GB libres
-- [vicerpf](https://github.com/0x000NULL/vicerpf) 0.4.0 y su [cargador](https://github.com/0x000NULL/vicerpf-modloader) 0.2.5: si no los tienes, el instalador los descarga y te pregunta antes
+- 5 GB libres, u 11 GB con los conjuntos completos
+- [vicerpf](https://github.com/0x000NULL/vicerpf) 0.9.8 y su [cargador](https://github.com/0x000NULL/vicerpf-modloader) 0.2.5: si no los tienes, el instalador los descarga y te pregunta antes
 
 ### Instalación
 
@@ -44,7 +44,11 @@ Imágenes hechas con las texturas del pack sobre los moldes del juego.
 
 ### Dónde está la ropa
 
-Cada prenda ocupa el lugar de una del juego y aparece en el menú con su nombre original. ✔ = la tienes desde el principio.
+Están en el armario de casa, en la pestaña **Universidad de Chile** (una en prendas superiores y otra en inferiores), con su nombre y su icono. La tabla dice qué prenda del juego ocupa cada una. ✔ = la tienes desde el principio.
+
+![Iconos](docs/img/iconos.jpg)
+
+**Conjuntos completos (opcionales):** 7 conjuntos listos para ponerse de una vez, en la tienda Eris del Sahara Arena. Una vez comprados quedan en Atuendos.
 
 | | Jason | Lucia |
 |---|---|---|
@@ -110,7 +114,7 @@ Full Universidad de Chile kits for Jason and Lucia in **GTA VI 1.0.2.1 on PC wit
 
 ### Requirements
 
-GTA VI 1.0.2.1 on PC with [VODKA](https://github.com/skuza-oss/vodka) and 3 GB free. The installer downloads [vicerpf](https://github.com/0x000NULL/vicerpf) 0.4.0 and its loader if you do not have them, after asking.
+GTA VI 1.0.2.1 on PC with [VODKA](https://github.com/skuza-oss/vodka) and 5 GB free (11 GB with the full outfits). The installer downloads [vicerpf](https://github.com/0x000NULL/vicerpf) 0.9.8 and its loader if you do not have them, after asking.
 
 ### Where the clothes are
 
