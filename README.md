@@ -2,7 +2,7 @@
 
 **[Español](#español) · [English](#english)**
 
-![Pack Universidad de Chile](docs/img/portada.jpg)
+![Pack Universidad de Chile](docs/img/portada-v16.jpg)
 
 Conjuntos completos de la U para Jason y Lucia en **GTA VI 1.0.2.1 en PC con VODKA**. Creado por **Matiasdelbulla**.
 
@@ -19,11 +19,11 @@ Conjuntos completos de la U para Jason y Lucia en **GTA VI 1.0.2.1 en PC con VOD
 
 Imágenes hechas con las texturas del pack sobre los moldes del juego.
 
-![Jason](docs/img/jason.jpg)
-![Lucia](docs/img/lucia.jpg)
-![Bikini](docs/img/bikini.jpg)
-![Por atrás](docs/img/espalda.jpg)
-![Franjas](docs/img/franjas.jpg)
+![Jason](docs/img/jason-v16.jpg)
+![Lucia](docs/img/lucia-v16.jpg)
+![Bikini](docs/img/bikini-v16.jpg)
+![Por atrás](docs/img/espalda-v16.jpg)
+![Franjas](docs/img/franjas-v16.jpg)
 
 ### Qué necesitas
 
