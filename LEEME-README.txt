@@ -3,18 +3,18 @@
 PACK UNIVERSIDAD DE CHILE PARA GTA VI
 Conjuntos completos para Jason y Lucia: poleras, buzos, chaquetas, shorts y gorros
 Creado por Matiasdelbulla. Basado en el pack de camisetas de Mixmad.
+https://github.com/matiasdelbulla/
 
 QUE NECESITAS
   - GTA VI version 1.0.2.1 en PC con VODKA
-  - 5 GB libres, u 11 GB si quieres los conjuntos completos
+  - 5 GB libres
   - vicerpf 0.9.8 y su cargador vicerpf_mods.dll 0.2.5 (gratis, licencia MIT). Si no los
     tienes, el instalador los descarga de su GitHub oficial y te pregunta antes.
 
 INSTALAR
   1. Descomprime el zip entero y cierra el juego.
   2. (Opcional) Revisar-Check.bat te dice que tienes y que falta, sin cambiar nada.
-  3. Abre Instalar-Install.bat. Si no encuentra VODKA o el juego, te pide la carpeta.
-  4. Te pregunta si quieres los conjuntos completos (S/N).
+  3. Abre Instalar-Install.bat y elige idioma (1 o 2). Si no encuentra VODKA o el juego, te pide la carpeta.
   Para actualizar, repite estos pasos: la version anterior se quita sola y las texturas que
   hayas editado se conservan.
 
@@ -48,16 +48,7 @@ DONDE ESTA LA ROPA DE LA U
       Bikini U. de Chile, arriba         (Stacha Bikini Top, blanco y negro)
       Bikini U. de Chile, abajo          (Tied Thong Bikini Bottoms, naranjo)
 
-CONJUNTOS COMPLETOS (opcionales)
-  Se compran en la tienda Eris (Sahara Arena) y despues quedan en el armario, en Atuendos.
-    Jason: buzo (chaqueta, polera, pantalon ajustado y gorro), poleron (con pantalon completo y
-           gorro) y deportivo (polera y short).
-    Lucia: buzo (chaqueta, pantalon ajustado y visera), poleron (con pantalon completo),
-           deportivo (polera corta y short) y bikini.
-  Reemplazan 7 conjuntos de esa tienda. Si el juego fallara al abrir, instala otra vez y
-  responde N a los conjuntos: lo demas no cambia.
-
-  Buzos, chaquetas y shorts: azul con 3 franjas rojas, emblema y escudo. Gorros: solo el escudo.
+  Buzos, chaquetas y shorts: azul con 3 franjas rojas y escudos. Gorros: solo el escudo.
 
 EDITAR LAS TEXTURAS
   1. Con el pack instalado, abre Editar-Texturas.bat y elige 1: saca los PNG a mis-texturas.
@@ -86,18 +77,18 @@ adidas ni Rockstar Games; las marcas son de sus propietarios.
 UNIVERSIDAD DE CHILE PACK FOR GTA VI
 Full kits for Jason and Lucia: shirts, tracksuits, jackets, shorts and caps
 Created by Matiasdelbulla. Based on Mixmad's shirts pack.
+https://github.com/matiasdelbulla/
 
 WHAT YOU NEED
   - GTA VI version 1.0.2.1 on PC with VODKA
-  - 5 GB free, or 11 GB if you want the full outfits
+  - 5 GB free
   - vicerpf 0.9.8 and its loader vicerpf_mods.dll 0.2.5 (free, MIT licence). If you do not
     have them, the installer downloads them from their official GitHub, after asking.
 
 INSTALL
   1. Extract the whole zip and close the game.
   2. (Optional) Revisar-Check.bat tells you what is missing, without changing anything.
-  3. Open Instalar-Install.bat. If it cannot find VODKA or the game, it asks for the folder.
-  4. It asks if you want the full outfits (Y/N).
+  3. Open Instalar-Install.bat and choose a language (1 or 2). If it cannot find VODKA or the game, it asks for the folder.
   To update, repeat these steps: the previous version is removed for you and your edited textures
   are kept.
 
@@ -130,12 +121,6 @@ WHERE THE CLOTHES ARE
       Visor                  (LC Swingers Visor)
       Bikini top             (Stacha Bikini Top, White & Black Velvet)
       Bikini bottoms         (Tied Thong Bikini Bottoms, Orange Thrillbilly)
-
-FULL OUTFITS (optional)
-  Sold in the Eris store (Sahara Arena); once bought they are in your wardrobe, under Outfits.
-    Jason: tracksuit, hoodie and sport. Lucia: tracksuit, hoodie, sport and bikini.
-  They replace 7 outfits of that store. If the game failed to start, install again and answer N
-  to the outfits: nothing else changes.
 
   Tracksuits, jackets and shorts: blue with 3 red stripes and crests. Caps: crest only.
 

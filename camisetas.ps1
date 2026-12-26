@@ -1,11 +1,11 @@
 # Pack Universidad de Chile para GTA VI - instalador
 # Creado por Matiasdelbulla. Basado en el instalador del pack de camisetas de Mixmad.
 # Viste con la ropa de la U prendas que el juego ya trae. No cambia los archivos originales del juego.
-param([switch]$Quitar,[switch]$Revisar,[string]$Vodka,[string]$Juego,[string]$Vicerpf,[string]$Mods,[switch]$SinPreguntas,[switch]$SinConjuntos,[ValidateSet('auto','es','en')][string]$Idioma='auto')
+param([switch]$Quitar,[switch]$Revisar,[string]$Vodka,[string]$Juego,[string]$Vicerpf,[string]$Mods,[switch]$SinPreguntas,[ValidateSet('auto','es','en')][string]$Idioma='auto')
 $ErrorActionPreference='Stop'; $ProgressPreference='SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12
 $aqui=$PSScriptRoot
-$version=15
+$version=16
 $zipUrl='https://github.com/0x000NULL/vicerpf/releases/download/v0.9.8/vicerpf-v0.9.8-windows-x64.zip'
 $zipSha='01629656fb641089729c09b0bc1877943507cedcb6e7145b6b042a827081f1d8'
 # Cargador de vicerpf 0.2.5 (MIT): el primero que probamos que lee archivos sueltos de dentro de los archivos del juego
@@ -35,8 +35,8 @@ $completas=@(
 $vacia='165efe18fc490c35'
 $tienda='decorations_1_3.ttpf'
 # Las texturas van ya convertidas (BC7): se anaden al final de una copia del archivo del juego 1.0.2.1 y se actualiza su indice
-$texturas=@{'camisetas-indice.bin'='231d9292752263fa5f149c858e8caf9dfde5b1f717ed8de41a2559691cd37c31';'texturas-u.bin'='6635f78a97c35786a7a9ed5ce8d54464691a7de122b8eca9e1d9c0f27c651ff6'}
-$tiendaSha='d00b9169532be3ae85fd71590f47d6ede62d8bb52baf4ab5f924eee6cf74ef66'
+$texturas=@{'camisetas-indice.bin'='a7e6384afbf58f6b6150ff5f4f976e52261fa5058dc26351c8aee55dd73d73f2';'texturas-u.bin'='fb26957800bfc16efd708bc40ffad9e735f32ac6e6355aa3d5e927d404ef8feb'}
+$tiendaSha='980fe73b164991001508214a035f2c9f0537ca7f2b7d5ac11171b316cda3ef5c'
 $catRel='pack\wardrobe000\data\itemdatabase\catalog_shop_sp.rpf'
 $spRel='pack\wardrobe000\data\itemdatabase\catalog_sp.rpf'
 # Sin otro mod de ropa no existe la carpeta wardrobe000: los catalogos originales estan dentro de este archivo del juego.
@@ -69,6 +69,12 @@ $perchas=@(
  @{percha='D78A2472';item='01B8F8CF'}, @{percha='3BEE6D39';item='0E041161'},
  # el gorro Drip Drops de Jason comparte ficha con el de Lucia
  @{percha='5B8E24C7';item='0CA46B36'})
+$github='https://github.com/matiasdelbulla/'
+if($Idioma -eq 'auto' -and -not $SinPreguntas){
+  Write-Host "`n  Elige tu idioma / Choose your language`n" -ForegroundColor Cyan
+  Write-Host "    1 = Espanol`n    2 = English`n"
+  for($i=0;$i -lt 3 -and $Idioma -eq 'auto';$i++){ switch(([string](Read-Host '  1 / 2')).Trim()){ '1' { $Idioma='es' } '2' { $Idioma='en' } } }
+}
 $enES=if($Idioma -eq 'auto'){ (Get-UICulture).TwoLetterISOLanguageName -eq 'es' } else { $Idioma -eq 'es' }
 function T($es,$en){ if($enES){ $es } else { $en } }
 function Parar($t){ throw ((T 'PARADO: ' 'STOPPED: ')+$t) }
@@ -180,7 +186,7 @@ function Ajustar-Aspecto($f){
   }
   [IO.File]::WriteAllBytes($f,$b)
 }
-# --- nombres, iconos, pestanas y conjuntos (version 15)
+# --- nombres, iconos y pestanas
 # id = prenda; ic = su icono en iconos\ (y el gris, _grey); n y d = nombre y detalle en textos\; t, tk, g, gk = identificadores de los dos iconos
 $prendas=@(
  @{id='C06D0400';ic='udch_ico_j_polera';n='117C8977';d='0204CEBD';t='FE3059C9';tk='a5cb5184502ea9c9';g='DD3A9E9F';gk='ab934fb1e516d217'},
@@ -209,16 +215,6 @@ $pestanas=@(
  @{armario='584369CB';grupo='9429D50A';molde='0A633E21';id='A63AC3DD';items=@('F2038834','0A2F89BC','0EF64932')},
  @{armario='D1F7F979';grupo='F037FB2C';molde='A3B7021E';id='45707DF6';items=@('36F36229','B49856C4','6D55C601','E56150DD','F91368EC')},
  @{armario='D1F7F979';grupo='9429D50A';molde='0A633E21';id='A63AC3DD';items=@('99834301','D4FE0A26','6C933D4F','D4FFD87F')})
-# Conjuntos completos: id = conjunto del juego que se cambia; cada cambio es prenda del juego, prenda de la U, su estado y los tipos de prenda (antes, despues)
-$conjuntos=@(
- @{id='C5D3E806';n=5;cambios=@(@('D2BA9108','50266205','Base','B82D0DBA','B82D0DBA'),@('0691474E','F2038834','Base','917311A8','1D4C528A'),@('8AEF46D1','C06D0400','Base','3F50F104','B7174333'),@('1CD3F55F','C94A8A45','Base','7B420F92','9925C067'))},
- @{id='7DFBD857';n=4;cambios=@(@('2A8B7F69','EBC361FB','0x9ED83011','34596CE1','70D4BE6A'),@('5FE979FD','0A2F89BC','Base','917311A8','1D4C528A'),@('AFA93E24','C94A8A45','Base','4E347DC1','9925C067'))},
- @{id='9C909580';n=4;cambios=@(@('7DFEECF4','C06D0400','Base','3F50F104','B7174333'),@('2546D5D7','0EF64932','Base','917311A8','917311A8'))},
- @{id='FCFFDA47';n=4;cambios=@(@('72E4D70B','E56150DD','Base','A997270C','B82D0DBA'),@('5EB0078F','CA04EC0E','Base','768BC00A','9925C067'),@('555FBAA7','99834301','Base','1D4C528A','1D4C528A'))},
- @{id='130C8660';n=3;sinTipos=$true;cambios=@(@('D1F29AF7','D4FE0A26','Base'),@('E92BE115','6D55C601','0xD859B1DC'))},
- @{id='CBBD77BB';n=4;cambios=@(@('DE507221','36F36229','Base','B7174333','B7174333'),@('733D559A','6C933D4F','Base','4E347DC1','917311A8'))},
- @{id='E92E32A4';n=2;cambios=@(@('EC27A5EC','F91368EC','Base','AC82AD6B','A997270C'),@('47829BD4','D4FFD87F','Base','D7C6BADD','768BC00A'))})
-$kitsRel='packs.rpf\packs\base\data\character_kits_streamed.zmt'
 $uiRel='data\ttdb\ui\ttdb_ui.ttpf'
 
 function Leer-Xml($f){ $d=New-Object System.Xml.XmlDocument; $d.PreserveWhitespace=$true; $d.Load($f); ,$d }
@@ -302,27 +298,6 @@ function Molde-Ficha($f){
   foreach($q in '0x6EE436D7','0xB1904869','0xF961A1F6','ea724d7e8f2c76b7','0x9C3987CC','cc999247503e5b91','0xE200C9F1','b4f5acaa5b0dc1f5','bb9947d5f2c01c6d','0x0C7D4B6D'){ if(-not $m.Contains($q)){ Parar $malDatos } }
   $m
 }
-function Kits-Cambiar($f){
-  $x=[IO.File]::ReadAllText($f)
-  foreach($c in $conjuntos){
-    $m=[regex]::new("<Item type=`"_0xA9D57751`">\s*<_0x65121749>0x$($c.id)</_0x65121749>").Matches($x); if($m.Count -ne 1){ Parar $malDatos }
-    $i=$x.IndexOf('<_0xFB5BB20D n="',$m[0].Index,[StringComparison]::Ordinal); $j=$x.IndexOf('</_0xFB5BB20D>',$i,[StringComparison]::Ordinal); $s=$x.Substring($i,$j-$i)
-    if(-not $s.StartsWith("<_0xFB5BB20D n=`"$($c.n)`">")){ Parar $malDatos }
-    foreach($q in $c.cambios){
-      $r=[regex]::new("<_0x65121749>0x$($q[0])</_0x65121749>(\s*)<_0x3EADDCD7>[^<]*</_0x3EADDCD7>"); if($r.Matches($s).Count -ne 1){ Parar $malDatos }
-      $s=$r.Replace($s,"<_0x65121749>0x$($q[1])</_0x65121749>`$1<_0x3EADDCD7>$($q[2])</_0x3EADDCD7>")
-    }
-    # el conjunto tambien lleva la lista de tipos de prenda que ocupa
-    $a=$m[0].Index; $t=$x.Substring($a,$i-$a); $h='<_0x6098A50E>0x33045A8D</_0x6098A50E>'; $p=$t.IndexOf($h,[StringComparison]::Ordinal)
-    if($c.sinTipos){ if($p -ge 0){ Parar $malDatos } } else {
-      if($p -lt 0){ Parar $malDatos }; $z=$t.IndexOf('</_0x063FA3F2>',$p,[StringComparison]::Ordinal); $l=$t.Substring($p,$z-$p)
-      foreach($q in $c.cambios){ if([regex]::Matches($l,"<Item>0x$($q[3])</Item>").Count -ne 1){ Parar $malDatos }; $l=$l.Replace("<Item>0x$($q[3])</Item>","<Item>#$($q[4])</Item>") }
-      $t=$t.Substring(0,$p)+$l.Replace('<Item>#','<Item>0x')+$t.Substring($z)
-    }
-    $x=$x.Substring(0,$a)+$t+$s+$x.Substring($j)
-  }
-  [IO.File]::WriteAllText($f,$x)
-}
 # Convierte una entrada a texto y devuelve la ruta del .xml
 function Sacar-Xml($de,$a){ Correr $Vicerpf @('convert','--exe',$exe,'-o',$a,$de); $x=@(Get-ChildItem -LiteralPath $a -Recurse -File -Filter '*.zmt.xml'); if($x.Count -ne 1){ Parar $malDatos }; $x[0].FullName }
 # Aplica uno o varios pasos seguidos a un catalogo (carpeta $base, archivo $rel). Devuelve el catalogo terminado
@@ -335,7 +310,7 @@ function Por-Pasos($base,$rel,$nombre,[scriptblock[]]$pasos){
   }
   Join-Path $de $rel
 }
-# Archivos grandes del juego que tambien cambia el pack. Si otro mod ya los cambiaba, se guarda el suyo en respaldo\
+# Archivos grandes del juego que tambien cambia el pack (packs.rpf solo lo cambiaba la version 15). Si otro mod ya los cambiaba, se guarda el suyo en respaldo\
 $grandes=[ordered]@{ui=$uiRel;packs='packs.rpf'}
 function Base-De($q){
   if($est -and $est.$q){ if($est.$q.habia){ return (Join-Path $copia 'respaldo') } else { return $Juego } }
@@ -373,7 +348,52 @@ function Lee-Sueltos($f){ [Text.Encoding]::GetEncoding(28591).GetString([IO.File
 try {
   $faltan=0
   Write-Host (T "`n=== Pack Universidad de Chile para GTA VI ===" "`n=== Universidad de Chile Pack for GTA VI ===") -ForegroundColor Cyan
-  Write-Host (T "    Creado por Matiasdelbulla (basado en el instalador de Mixmad)`n" "    Created by Matiasdelbulla (based on Mixmad's installer)`n")
+  Write-Host (T "    Creado por Matiasdelbulla (basado en el instalador de Mixmad)" "    Created by Matiasdelbulla (based on Mixmad's installer)")
+  Write-Host "    GitHub: $github`n"
+  if(-not $Quitar -and -not $Revisar){
+    Write-Host (T @'
+  QUE INSTALA
+    18 prendas de la U para Jason y Lucia: poleras, polerones, chaquetas, pantalones de buzo,
+    shorts, gorros, visera y bikini, con sus nombres e iconos en el menu.
+
+  QUE NECESITAS
+    - GTA VI version 1.0.2.1 en PC con VODKA
+    - 5 GB libres en el disco de VODKA
+    - El juego cerrado
+
+  COMO FUNCIONA
+    1. Busca VODKA y el juego. Si no los encuentra, te pide que arrastres la carpeta.
+    2. Revisa que no falte nada. Si algo falta, se detiene sin cambiar nada.
+    3. Si hace falta, descarga vicerpf (la herramienta gratuita que arma los archivos). Te pregunta antes.
+    4. Si ya tenias el pack, quita la version anterior y pone esta.
+    5. Tarda unos minutos. No cierres la ventana.
+
+    Los archivos originales del juego no se tocan: todo va en la carpeta mods de VODKA.
+    Para quitar el pack: Quitar-Uninstall.bat
+
+'@ @'
+  WHAT IT INSTALLS
+    18 Universidad de Chile garments for Jason and Lucia: shirts, hoodies, jackets, track pants,
+    shorts, caps, visor and bikini, with their own names and icons in the menu.
+
+  WHAT YOU NEED
+    - GTA VI version 1.0.2.1 on PC with VODKA
+    - 5 GB free on the VODKA drive
+    - The game closed
+
+  HOW IT WORKS
+    1. It looks for VODKA and the game. If it cannot find them, it asks you to drag the folder.
+    2. It checks that nothing is missing. If something is, it stops without changing anything.
+    3. If needed, it downloads vicerpf (the free tool that builds the files). It asks first.
+    4. If you already had the pack, it removes the previous version and adds this one.
+    5. It takes a few minutes. Do not close the window.
+
+    The game's own files are not touched: everything goes into VODKA's mods folder.
+    To remove the pack: Quitar-Uninstall.bat
+
+'@)
+    if(-not $SinPreguntas){ $null=Read-Host (T '  Pulsa Enter para empezar (o cierra la ventana para salir)' '  Press Enter to start (or close the window to exit)'); Write-Host '' }
+  }
   # --- rutas
   $cfg=$null; $cf=Join-Path $env:APPDATA 'app.skuza.vodka\launcher-config.json'
   if(Test-Path -LiteralPath $cf){ try{ $cfg=(Get-Content -LiteralPath $cf -Raw -Encoding UTF8|ConvertFrom-Json).paths }catch{} }
@@ -399,7 +419,7 @@ try {
   Write-Host (T 'Revisando lo que hace falta:' 'Checking what is needed:')
   Ok "VODKA: $Vodka"
   if($Juego -and (Test-Path -LiteralPath (Join-Path $Juego 'game_scarlett_master.exe'))){ Ok (T "Juego: $Juego" "Game: $Juego") } else { Falta (T 'Carpeta del juego (la que tiene game_scarlett_master.exe)' 'Game folder (the one with game_scarlett_master.exe)'); $Juego=$null }
-  if($Juego){ foreach($n in 'data.rpf','packs.rpf',$uiRel,"data\ttdb\peds\$tienda"){ if(-not (Test-Path -LiteralPath (Join-Path $Juego $n))){ Falta (T "Archivo del juego: $n" "Game file: $n") } }
+  if($Juego){ foreach($n in 'data.rpf',$uiRel,"data\ttdb\peds\$tienda"){ if(-not (Test-Path -LiteralPath (Join-Path $Juego $n))){ Falta (T "Archivo del juego: $n" "Game file: $n") } }
     $f=Join-Path $Juego "data\ttdb\peds\$tienda"; if((Test-Path -LiteralPath $f) -and (Get-Item -LiteralPath $f).Length -ne 510001152){ Falta (T 'Tu juego no es la version 1.0.2.1, o ese archivo esta cambiado: decorations_1_3.ttpf' 'Your game is not version 1.0.2.1, or this file was changed: decorations_1_3.ttpf') } }
   foreach($n in $texturas.Keys){ $f=Join-Path $aqui "texturas\$n"; if(-not (Test-Path -LiteralPath $f) -or (Huella $f) -ne $texturas[$n]){ Falta (T "texturas\$n (falta o esta danado: descomprime el zip entero)" "texturas\$n (missing or damaged: extract the whole zip)") } }
   foreach($n in @($prendas|ForEach-Object{ "iconos\$($_.ic).png"; "iconos\$($_.ic)_grey.png" })+@('textos\es.json','textos\en.json')){ if(-not (Test-Path -LiteralPath (Join-Path $aqui $n))){ Falta (T "$n (falta: descomprime el zip entero)" "$n (missing: extract the whole zip)") } }
@@ -409,7 +429,7 @@ try {
   $disco=[IO.Path]::GetPathRoot([IO.Path]::GetFullPath($Mods)); $gb=$null
   if($disco -match '^[A-Za-z]:'){ $gb=[math]::Round((New-Object IO.DriveInfo $disco).AvailableFreeSpace/1GB,1) }
   # modo: ws = catalogos de otro mod de ropa; suelto = catalogos originales del juego, modificados y sueltos en mods\loose
-  $modo='suelto'; $hacen=5; $conKits=-not $SinConjuntos
+  $modo='suelto'; $hacen=5
   if($Juego){
     if((Test-Path -LiteralPath (Join-Path $Juego $catRel)) -and (Test-Path -LiteralPath (Join-Path $Juego $spRel))){ $modo='ws'; Ok (T 'Mod de ropa compatible detectado: se usa su catalogo' 'Compatible clothing mod found: using its catalog') }
     elseif(-not (Test-Path -LiteralPath (Join-Path $Juego $s0Rel))){ Falta (T "Archivo del juego: $s0Rel" "Game file: $s0Rel") }
@@ -433,11 +453,6 @@ try {
   if($null -ne $gb){ if($gb -ge $hacen){ Ok (T "Espacio libre: $gb GB" "Free space: $gb GB") } else { Falta (T "Espacio: hacen falta $hacen GB libres y hay $gb" "Space: $hacen GB free needed, you have $gb") } }
   if($abierto){ Falta (T 'El juego esta abierto: cierralo' 'The game is running: close it') } else { Ok (T 'Juego cerrado' 'Game closed') }
   if($faltan){ Parar (T "Faltan $faltan cosa(s) de la lista. No se ha cambiado nada." "$faltan item(s) missing from the list. Nothing was changed.") }
-  if($conKits -and -not $SinPreguntas -and -not $Revisar){
-    Write-Host (T "`nConjuntos completos: el pack puede cambiar 7 conjuntos de las tiendas por los de la U, para ponertelos de una vez.`nOcupan 5 GB mas en el disco. Sin ellos, todo lo demas funciona igual." "`nFull outfits: the pack can turn 7 store outfits into U ones, to wear them in one go.`nThey take 5 GB more on disk. Without them, everything else works the same.")
-    $conKits=(Read-Host (T 'Poner los conjuntos? (S/N)' 'Add the outfits? (Y/N)')) -match '^[sSyY]'
-  }
-  if($conKits -and -not $Revisar -and $null -ne $gb -and $gb -lt 11){ Parar (T "Para los conjuntos hacen falta 11 GB libres y hay $gb. Vuelve a abrir el instalador y responde N a los conjuntos, o libera espacio. No se ha cambiado nada." "The outfits need 11 GB free and you have $gb. Run the installer again and answer N to the outfits, or free some space. Nothing was changed.") }
   if($Revisar){ Write-Host (T "`nRevision terminada. No se ha cambiado nada." "`nCheck finished. Nothing was changed."); exit 0 }
 
   # --- vicerpf
@@ -464,28 +479,21 @@ Hace falta su cargador, vicerpf_mods.dll 0.2.5 (gratis, licencia MIT). Se descar
   $tmp=Join-Path $Mods ('camisetas-tmp-'+[Guid]::NewGuid().ToString('N').Substring(0,8)); New-Item -ItemType Directory -Force $tmp|Out-Null
   try {
     $exe=Join-Path $Juego 'game_scarlett_master.exe'
-    # iconos y conjuntos salen de los archivos del juego: se montan antes de tocar nada
+    # los iconos salen de un archivo del juego: se montan antes de tocar nada
     $nuevos=@{}
-    Write-Host (T "`n1/5 Anadiendo los iconos..." "`n1/5 Adding the icons...")
+    Write-Host (T "`n1/4 Anadiendo los iconos..." "`n1/4 Adding the icons...")
     $im=Join-Path $tmp 'ui-m'; $id=Join-Path $im $uiRel; New-Item -ItemType Directory -Force $id|Out-Null
     foreach($p in $prendas){ foreach($n in $p.ic,"$($p.ic)_grey"){ Copy-Item -LiteralPath (Join-Path $aqui "iconos\$n.png") $id } }
     Correr $Vicerpf @('mod','pack','--exe',$exe,(Base-De 'ui'),$im,'-o',(Join-Path $tmp 'ui-o')); $nuevos.ui=Join-Path (Join-Path $tmp 'ui-o') $uiRel
-    if($conKits){
-      Write-Host (T '2/5 Preparando los conjuntos (copia un archivo de 5 GB, tarda unos minutos)...' '2/5 Preparing the outfits (copies a 5 GB file, takes a few minutes)...')
-      $bk=Base-De 'packs'; $kx=Sacar-Xml (Join-Path $bk $kitsRel) (Join-Path $tmp 'kits-x'); Kits-Cambiar $kx; $hk=Huella $kx
-      $km=Join-Path $tmp 'kits-m\packs.rpf'; New-Item -ItemType Directory -Force $km|Out-Null; Move-Item -LiteralPath $kx $km
-      Correr $Vicerpf @('mod','pack','--exe',$exe,$bk,(Join-Path $tmp 'kits-m'),'-o',(Join-Path $tmp 'kits-o')); $nuevos.packs=Join-Path $tmp 'kits-o\packs.rpf'
-      if((Huella (Sacar-Xml (Join-Path (Join-Path $tmp 'kits-o') $kitsRel) (Join-Path $tmp 'kits-c'))) -ne $hk){ Parar (T 'Los conjuntos montados no se releen bien. No se ha cambiado nada.' 'The rebuilt outfits do not read back correctly. Nothing was changed.') }
-    } else { Write-Host (T '2/5 Sin conjuntos completos' '2/5 No full outfits') }
     foreach($q in $nuevos.Values){ if(-not (Test-Path -LiteralPath $q)){ Parar (T 'vicerpf no ha montado todos los archivos. No se ha cambiado nada.' 'vicerpf did not build every file. Nothing was changed.') } }
     # las texturas que hayas editado con Editar-Texturas se conservan al actualizar
     $guarda=Join-Path $copia 'texturas-guardadas.ttpf'; $guardaT="$guarda.txt"; $tdMia=Join-Path $peds $tienda
-    if($inst -and $est -and [int]$est.version -ge 14 -and (-not $est.texturas -or $est.texturas -eq $tiendaSha) -and (Test-Path -LiteralPath $tdMia) -and (Huella $tdMia) -eq $est.tienda){
+    if($inst -and $est -and $est.texturas -eq $tiendaSha -and (Test-Path -LiteralPath $tdMia) -and (Huella $tdMia) -eq $est.tienda){
       Move-Item -LiteralPath $tdMia $guarda -Force; Set-Content -LiteralPath $guardaT "$tiendaSha $($est.tienda)"
     }
     if($inst){ Write-Host (T "`nQuitando la version anterior..." "`nRemoving the previous version..."); Desinstalar }
     $habia=Test-Path -LiteralPath $datos; $base=$datos; if(-not $habia){ $base=Join-Path $Juego 'data.rpf' }
-    Write-Host (T '3/5 Preparando la ropa y los nombres...' '3/5 Preparing the clothes and the names...')
+    Write-Host (T '2/4 Preparando la ropa y los nombres...' '2/4 Preparing the clothes and the names...')
     $dm=Join-Path $tmp 'datos-m\data.rpf\data'; New-Item -ItemType Directory -Force $dm|Out-Null
     $z=Join-Path $dm 'decoration_presets.zmt'; Correr $Vicerpf @('cat','--exe',$exe,"$base\data\decoration_presets.zmt") $z
     Ajustar-Presets $z; Ajustar-Conjuntos $z; $hz=Huella $z
@@ -495,7 +503,7 @@ Hace falta su cargador, vicerpf_mods.dll 0.2.5 (gratis, licencia MIT). Se descar
     $z2=Join-Path $tmp 'comprobar.zmt'; Correr $Vicerpf @('cat','--exe',$exe,"$nuevo\data\decoration_presets.zmt") $z2
     $jc=Join-Path $tmp 'comprobar'; Correr $Vicerpf @('convert','--exe',$exe,'-o',$jc,"$nuevo\data\lang\spanish_final.rpf\$($tablas[0]).zldbmt"); $j2=@(Get-ChildItem -LiteralPath $jc -Recurse -File -Filter '*.json')
     if($hz -ne (Huella $z2) -or $j2.Count -ne 1 -or -not [IO.File]::ReadAllText($j2[0].FullName).Contains("`"0x$($prendas[0].n)`"")){ Parar (T 'El data.rpf montado no se relee bien.' 'The rebuilt data.rpf does not read back correctly.') }
-    Write-Host (T '4/5 Montando las texturas y el armario...' '4/5 Building the textures and the wardrobe...')
+    Write-Host (T '3/4 Montando las texturas y el armario...' '3/4 Building the textures and the wardrobe...')
     $td=Join-Path $tmp $tienda
     $gt=''; if((Test-Path -LiteralPath $guarda) -and (Test-Path -LiteralPath $guardaT)){ $gt=([string](Get-Content -LiteralPath $guardaT -Raw)).Trim() }
     if($gt -and $gt -eq "$tiendaSha $(Huella $guarda)"){ $td=$guarda; Write-Host (T '      Se conservan las texturas que ya tenias puestas (tambien las que editaste)' '      Keeping the textures you already had (your edited ones too)') }
@@ -517,7 +525,7 @@ Hace falta su cargador, vicerpf_mods.dll 0.2.5 (gratis, licencia MIT). Se descar
     $molde=Molde-Ficha (Sacar-Xml $ts (Join-Path $tmp 'molde'))
     $ts=Por-Pasos $dp $dSp 'sp' @({param($f) Fichas-Quitar $f},{param($f) Fichas-Poner $f $molde})
     $tc=Por-Pasos $de $dCat 'tienda' @({param($f) Armario-Quitar $f},{param($f) Armario-Poner $f},{param($f) Armario-Limpiar $f})
-    Write-Host (T '5/5 Instalando...' '5/5 Installing...')
+    Write-Host (T '4/4 Instalando...' '4/4 Installing...')
     New-Item -ItemType Directory -Force $copia,$peds|Out-Null
     $pc=Join-Path $rpf $catRel; $ps=Join-Path $rpf $spRel; if($modo -eq 'suelto'){ $pc=Join-Path $Mods "$suRel\catalog_shop_sp.rpf"; $ps=Join-Path $Mods "$suRel\catalog_sp.rpf" }
     $dllAntes=$ponDll -and (Test-Path -LiteralPath $dll); $hw=$modo -eq 'ws'
@@ -551,5 +559,6 @@ Hace falta su cargador, vicerpf_mods.dll 0.2.5 (gratis, licencia MIT). Se descar
   Write-Host (T "`nLISTO: la ropa de la U esta instalada." "`nDONE: the U clothes are installed.") -ForegroundColor Green
   Write-Host (T '  En el armario de casa hay una pestana "Universidad de Chile" en la parte de arriba y otra en la de abajo. Todo esta explicado en LEEME-README.txt.' '  Your home wardrobe has a "Universidad de Chile" tab in Tops and another in Bottoms. Everything is explained in LEEME-README.txt.')
   Write-Host (T "`n  Creado por Matiasdelbulla. Vamos la U!" "`n  Created by Matiasdelbulla. Vamos la U!") -ForegroundColor Cyan
+  Write-Host "  $github"
   exit 0
 } catch { Write-Host "`n$($_.Exception.Message)" -ForegroundColor Red; exit 1 }

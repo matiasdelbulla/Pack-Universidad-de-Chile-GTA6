@@ -1,5 +1,10 @@
 # Cambios
 
+## 16
+- Texturas nuevas por defecto en 14 prendas.
+- El instalador pregunta el idioma (español o inglés) y explica qué va a hacer antes de empezar.
+- Se quitan los conjuntos completos: el pack ya no copia `packs.rpf`.
+
 ## 15
 - Cada prenda tiene su nombre de la U y su icono en el menú, en los 13 idiomas del juego.
 - Pestaña "Universidad de Chile" en el armario de casa de los dos personajes.

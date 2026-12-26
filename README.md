@@ -10,24 +10,23 @@ Conjuntos completos de la U para Jason y Lucia en **GTA VI 1.0.2.1 en PC con VOD
 
 ## Español
 
-- **Polera** azul con el 10 en la espalda. Lucia la tiene también en versión corta.
-- **Buzos y chaquetas** azules con emblema, escudo y 3 franjas rojas. Pantalón ajustado o completo.
+- **Polera** azul, con la espalda lisa. Lucia la tiene también en versión corta.
+- **Buzos y chaquetas** azules con escudos y 3 franjas rojas. Pantalón ajustado o completo.
 - **Shorts, gorros, visera y bikini** a juego.
 - **No toca los archivos originales del juego:** todo va en la carpeta `mods` de VODKA.
 
 ### Vistas previas
 
-Imágenes hechas con las texturas del pack sobre los moldes del juego.
+Imágenes de muestra: los logos pueden variar respecto a las texturas finales.
 
 ![Jason](docs/img/jason.jpg)
 ![Lucia](docs/img/lucia.jpg)
-![Por atrás](docs/img/espalda.jpg)
 ![Franjas](docs/img/franjas.jpg)
 
 ### Qué necesitas
 
 - GTA VI versión 1.0.2.1 en PC, con [VODKA](https://github.com/skuza-oss/vodka)
-- 5 GB libres, u 11 GB con los conjuntos completos
+- 5 GB libres
 - [vicerpf](https://github.com/0x000NULL/vicerpf) 0.9.8 y su [cargador](https://github.com/0x000NULL/vicerpf-modloader) 0.2.5: si no los tienes, el instalador los descarga y te pregunta antes
 
 ### Instalación
@@ -36,7 +35,7 @@ Imágenes hechas con las texturas del pack sobre los moldes del juego.
 2. Descarga el pack: botón verde **Code → Download ZIP**.
 3. Descomprime **el zip entero** en una carpeta.
 4. (Opcional) Abre `Revisar-Check.bat` para ver si falta algo. No cambia nada.
-5. Abre `Instalar-Install.bat` y sigue los mensajes. Si no encuentra VODKA o el juego, te pide la carpeta.
+5. Abre `Instalar-Install.bat` y elige el idioma (1 español, 2 inglés). Te explica qué va a hacer antes de empezar. Si no encuentra VODKA o el juego, te pide la carpeta.
 6. Entra al juego y busca la ropa en el armario de casa.
 
 **Actualizar:** repite los pasos con la versión nueva; la anterior se quita sola.
@@ -47,8 +46,6 @@ Imágenes hechas con las texturas del pack sobre los moldes del juego.
 Están en el armario de casa, en la pestaña **Universidad de Chile** (una en prendas superiores y otra en inferiores), con su nombre y su icono. La tabla dice qué prenda del juego ocupa cada una. ✔ = la tienes desde el principio.
 
 ![Iconos](docs/img/iconos.jpg)
-
-**Conjuntos completos (opcionales):** 7 conjuntos listos para ponerse de una vez, en la tienda Eris del Sahara Arena. Una vez comprados quedan en Atuendos.
 
 | | Jason | Lucia |
 |---|---|---|
@@ -68,7 +65,7 @@ Están en el armario de casa, en la pestaña **Universidad de Chile** (una en pr
 2. Edítalos con [GIMP](https://www.gimp.org), [Photopea](https://www.photopea.com), Paint.NET o Photoshop. Conserva el nombre, el formato PNG y el tamaño de 2048×2048.
 3. Cierra el juego, abre `Editar-Texturas.bat` otra vez y elige **2**. Solo entran las que cambiaste.
 
-Para volver al original, abre `Instalar-Install.bat`.
+Para volver a las texturas del pack: `Quitar-Uninstall.bat` y después `Instalar-Install.bat`.
 
 ### Problemas comunes
 
@@ -107,18 +104,18 @@ Full Universidad de Chile kits for Jason and Lucia in **GTA VI 1.0.2.1 on PC wit
 2. Download the pack: green button, **Code → Download ZIP**.
 3. Extract **the whole zip**.
 4. (Optional) `Revisar-Check.bat` tells you what is missing, without changing anything.
-5. Open `Instalar-Install.bat` and follow the messages. It is in English unless your Windows is in Spanish.
+5. Open `Instalar-Install.bat` and choose the language (1 Spanish, 2 English). It explains what it does before starting.
 6. Find the clothes in your home wardrobe.
 
 **Update:** repeat the steps with the new version. **Uninstall:** close the game and open `Quitar-Uninstall.bat`.
 
 ### Requirements
 
-GTA VI 1.0.2.1 on PC with [VODKA](https://github.com/skuza-oss/vodka) and 5 GB free (11 GB with the full outfits). The installer downloads [vicerpf](https://github.com/0x000NULL/vicerpf) 0.9.8 and its loader if you do not have them, after asking.
+GTA VI 1.0.2.1 on PC with [VODKA](https://github.com/skuza-oss/vodka) and 5 GB free. The installer downloads [vicerpf](https://github.com/0x000NULL/vicerpf) 0.9.8 and its loader if you do not have them, after asking.
 
 ### Where the clothes are
 
-Each garment takes the place of one of the game's and keeps its original name in the menu. The full list is in [LEEME-README.txt](LEEME-README.txt).
+In your home wardrobe, under the **Universidad de Chile** tab (one in Tops, one in Bottoms), with their own names and icons. Caps stay with the other hats. The full list is in [LEEME-README.txt](LEEME-README.txt).
 
 ### Edit the textures
 

@@ -38,9 +38,8 @@ Los dos últimos conservan el nombre del pack original para poder actualizar ins
 .\camisetas.ps1 -Idioma en               # es, en o auto
 ```
 
-## Nombres, iconos, pestañas y conjuntos (versión 15)
+## Nombres, iconos y pestañas
 
 - **Nombres:** `textos/es.json` y `textos/en.json` tienen etiquetas nuevas que se añaden a las tablas de texto de cada idioma, dentro de `data.rpf`. No hace falta ningún complemento.
 - **Iconos:** los PNG de `iconos/` se añaden a una copia de `ttdb_ui.ttpf` (uno a color y uno gris por prenda). La ficha de cada prenda en `catalog_sp` pasa a usar esas etiquetas y esos iconos.
 - **Pestañas:** en `catalog_shop_sp` se copia una pestaña del armario con otro identificador y se mueven ahí las prendas de la U.
-- **Conjuntos:** `character_kits_streamed.zmt`, dentro de `packs.rpf`, dice qué prendas lleva cada conjunto. Se cambian 7 de la tienda Eris. Por eso esta parte ocupa 5 GB y es opcional.
